@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.env
+backend/uploads/
+backend/generated/
+backend/reports/
+*.db
+node_modules/
+frontend/dist/
+*.pt
