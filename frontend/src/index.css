@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@layer base{
+ body{min-height:100vh;background:radial-gradient(1100px 600px at 85% -10%,#2b276055,transparent),#08080b;color:#ececf1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+ h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:1rem 0}
+ button,select,input,.btn{border:1px solid #2a2a36;background:#15151c;border-radius:10px;padding:.5rem .9rem;font-size:.9rem;transition:.15s;cursor:pointer}
+ button:hover,.btn:hover{border-color:#5b5b70}
+ button:disabled{opacity:.4;cursor:not-allowed}
+ :focus-visible{outline:2px solid #ff6a5a;outline-offset:2px}
+ table{width:100%;border-collapse:collapse}
+ th{color:#8d8da0;font-size:.72rem;text-transform:uppercase}
+ td,th{padding:.75rem;border-bottom:1px solid #22222d;text-align:left;white-space:nowrap}
+ img{border-radius:12px}
+}
+@layer components{
+ .go,.go:hover{background:#e4493a;border-color:#e4493a;color:#fff;font-weight:600}
+ .card{background:#101016cc;border:1px solid #22222d;border-radius:18px;padding:1.25rem}
+}
