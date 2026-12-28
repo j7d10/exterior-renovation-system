@@ -37,6 +37,7 @@ assert c.post(u+"/ai").status_code==200
 assert c.post(u+"/photos",files={"file":("b.png",png((800,600)))}).status_code==200
 pdf=c.get(u+"/report"); assert pdf.status_code==200 and len(PdfReader(io.BytesIO(pdf.content)).pages)==5
 seg=np.ones((600,900),int); seg[100:500,100:800]=0
+ai.boxes=lambda im,target:[]
 extras.labels=lambda path:(seg,{0:"wall",1:"sky"})
 assert c.post(u+"/detect").json()[0]["type"]=="Main Wall"
 assert c.delete(u).status_code==200
