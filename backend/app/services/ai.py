@@ -74,3 +74,11 @@ def generate(pid:str,fresh:bool=False):
             if not done: raise HTTPException(400,"Apply a wall or pillar material first. Railings keep the overlay.")
             out.save(path,quality=92)
     return {"url":f"/files/generated/{path.name}"}
+
+def boxes(im,target):
+    acc,tok=os.getenv("CF_ACCOUNT_ID"),os.getenv("CF_API_TOKEN")
+    if not acc or not tok: raise RuntimeError("no Cloudflare keys in backend/.env")
+    b=io.BytesIO(); im.save(b,"JPEG",quality=90)
+    r=httpx.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/moondream/moondream3.1-9B-A2B",headers={"Authorization":f"Bearer {tok}"},
+        json={"task":"detect","target":target,"image":"data:image/jpeg;base64,"+base64.b64encode(b.getvalue()).decode()},timeout=60)
+    r.raise_for_status(); return r.json()["result"]["objects"] or []

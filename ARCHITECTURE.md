@@ -8,6 +8,7 @@ flowchart LR
  API --> SAM[SAM 2.1: box-assisted outline, local]
  API -->|photo crop| GEN[FLUX.2 klein on Cloudflare]
  API --> PDF[ReportLab]
+ API -->|photo| DET[Moondream 3.1 on Cloudflare]
 ```
 # User workflow
 ```mermaid

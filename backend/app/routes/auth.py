@@ -32,9 +32,14 @@ def login(c:Cred,res:Response):
         if not u or not hmac.compare_digest(u.hash,digest(c.password,u.salt)): raise HTTPException(401,"Wrong username or password.")
         return start(res,u)
 @router.get("/me")
-def me(): return {"username":current.get()}
+def me(): return {"username":current.get(),"admin":is_admin(current.get())}
 @router.post("/logout")
 def logout(res:Response):
     with Session(db) as s:
         s.get(User,current.get()).token=secrets.token_hex(32); s.commit()
     res.delete_cookie("session"); return {"ok":True}
+import os
+from sqlalchemy import text
+def is_admin(name):
+    if os.getenv("ADMIN_USER"): return name==os.getenv("ADMIN_USER")
+    with Session(db) as s: return s.query(User).order_by(text("rowid")).first().id==name

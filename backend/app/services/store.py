@@ -10,7 +10,7 @@ def init():
     Base.metadata.create_all(db)
     with Session(db) as s:
         for m in MATERIALS:
-            s.merge(Material(**{k:m[k] for k in COLS},extra=json.dumps({k:v for k,v in m.items() if k not in COLS})))
+            if not s.get(Material,m["id"]): s.add(Material(**{k:m[k] for k in COLS},extra=json.dumps({k:v for k,v in m.items() if k not in COLS})))
         s.commit()
 def materials():
     with Session(db) as s: return [{**{k:getattr(m,k) for k in COLS},**json.loads(m.extra)} for m in s.query(Material)]
@@ -44,3 +44,10 @@ def remove(pid):
     with Session(db) as s:
         for T in(Region,Assignment,Estimate): s.query(T).filter_by(project_id=pid).delete()
         s.query(Project).filter_by(id=pid).delete(); s.commit()
+def mark(pid,**k):
+    with Session(db) as s:
+        row=s.get(Project,pid); row.data=json.dumps({**json.loads(row.data),**k}); s.commit()
+def put_material(m):
+    with Session(db) as s:
+        s.merge(Material(**{k:m[k] for k in COLS},extra=json.dumps({k:v for k,v in m.items() if k not in COLS}))); s.commit()
+    return m

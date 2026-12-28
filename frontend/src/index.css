@@ -1,17 +1,18 @@
 @import "tailwindcss";
+@theme{--color-ink:#141318;--color-paper:#f4f2ed;--color-line:#e3dfd6;--color-muted:#6f6b78;--color-accent:#e4493a}
 @layer base{
- body{min-height:100vh;background:radial-gradient(1100px 600px at 85% -10%,#2b276055,transparent),#08080b;color:#ececf1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
- h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:1rem 0}
- button,select,input,.btn{border:1px solid #2a2a36;background:#15151c;border-radius:10px;padding:.5rem .9rem;font-size:.9rem;transition:.15s;cursor:pointer}
- button:hover,.btn:hover{border-color:#5b5b70}
+ body{background:var(--color-paper);color:var(--color-ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+ h2{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+ button,select,input,.btn{border:1px solid var(--color-line);background:#fff;color:var(--color-ink);border-radius:9px;padding:.4rem .7rem;cursor:pointer}
+ button:hover,.btn:hover,select:hover{border-color:#b9b3a6}
  button:disabled{opacity:.4;cursor:not-allowed}
- :focus-visible{outline:2px solid #ff6a5a;outline-offset:2px}
+ :focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
  table{width:100%;border-collapse:collapse}
- th{color:#8d8da0;font-size:.72rem;text-transform:uppercase}
- td,th{padding:.75rem;border-bottom:1px solid #22222d;text-align:left;white-space:nowrap}
- img{border-radius:12px}
+ th{position:sticky;top:0;background:#fff;color:var(--color-muted);font-size:11px;text-transform:uppercase}
+ td,th{padding:.55rem .7rem;border-bottom:1px solid var(--color-line);text-align:left;white-space:nowrap}
+ img{border-radius:10px}
 }
 @layer components{
- .go,.go:hover{background:#e4493a;border-color:#e4493a;color:#fff;font-weight:600}
- .card{background:#101016cc;border:1px solid #22222d;border-radius:18px;padding:1.25rem}
+ .go,.go:hover{background:var(--color-accent);border-color:var(--color-accent);color:#fff;font-weight:600}
+ .card{background:#fff;border:1px solid var(--color-line);border-radius:16px;padding:1rem}
 }

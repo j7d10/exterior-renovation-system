@@ -3,7 +3,7 @@ from PIL import Image,ImageDraw
 from fastapi import HTTPException
 from ..utils import UP,GEN,OPEN
 from ..schemas import Area
-from .store import load,save
+from .store import load,save,mark
 
 def masks(p):
     """Each pixel belongs to one region: later beats earlier; windows and doors beat all."""
@@ -39,5 +39,5 @@ def redesign(pid:str):
         out[mask]=a[mask]*(1-alpha)+new*alpha
     Image.fromarray(out.clip(0,255).astype("uint8")).save(GEN/f"{pid}_{p['active'].replace(' ','_')}.jpg",quality=90)
     p["redesigned"]=f"/files/generated/{pid}_{p['active'].replace(' ','_')}.jpg"; p["status"]="designed"
-    return save(p)
+    mark(pid,redesigned=p["redesigned"],status="designed"); return p
 

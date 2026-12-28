@@ -1,7 +1,6 @@
 # Limitations
-- Single-photo sizes are approximate; perspective and depth are not corrected. Extra views are for reference only.
-- Auto-detect cannot identify balconies, parapets or roof edges; check every section.
-- AI previews can distort details or shift colour. Railings keep the overlay.
-- AI preview needs internet and a Cloudflare token with a limited free allowance.
-- Basic accounts: no password reset or roles. Local use only (no HTTPS).
-- Rates are samples. Not a construction or structural document.
+- Single-photo sizes are approximate. Perspective is corrected only on walls whose 4 corners you mark; depth is not.
+- Auto-detect is approximate. Balconies, parapets and roof edges come back as rectangles to adjust.
+- Each photo is estimated separately. Mark each wall on one photo only, or it is counted twice.
+- AI features need internet and a Cloudflare token with a limited free allowance. AI previews can distort details; railings keep the overlay.
+- Basic accounts, local use only. Rates are samples. Not a construction or structural document.

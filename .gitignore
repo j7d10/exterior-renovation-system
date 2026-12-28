@@ -8,3 +8,4 @@ backend/reports/
 node_modules/
 frontend/dist/
 *.pt
+.DS_Store

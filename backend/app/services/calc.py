@@ -15,11 +15,11 @@ MATERIALS=[
 
 def quantity(m,amount):
     w=1+m["wastage"]/100
-    if m["id"]=="tile":
+    if m["category"]=="Tiles":
         tile=m["tile_w"]*m["tile_h"]; base=amount/tile
         final=math.ceil(round(base*w,6))
         return dict(base=round(base,2),waste=round(final-base,2),final=final,unit="tiles",cost=round(final*tile*m["rate"],2))
-    base=amount*(m["coats"] if m["id"]=="paint" else 1)/(1 if m["unit"]=="running ft" else m["coverage"])
+    base=amount*(m["coats"] if m["unit"]=="litre" else 1)/(1 if m["unit"]=="running ft" else m["coverage"])
     final=round(base*w,2)
     return dict(base=round(base,2),waste=round(final-base,2),final=final,unit=m["unit"],cost=round(final*m["rate"],2))
 

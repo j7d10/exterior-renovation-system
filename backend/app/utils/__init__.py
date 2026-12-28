@@ -2,7 +2,9 @@ from pathlib import Path
 from fastapi import HTTPException
 import math
 ROOT=Path(__file__).resolve().parents[2]
-UP,GEN,REP=(ROOT/n for n in("uploads","generated","reports"))
+import os
+DATA=Path(os.getenv("DATA_DIR") or ROOT)
+UP,GEN,REP=(DATA/n for n in("uploads","generated","reports"))
 for d in(UP,GEN,REP): d.mkdir(exist_ok=True)
 OPEN=("Window","Door")
 
@@ -22,5 +24,8 @@ def check(p):
     for d in p["designs"].values():
         for rid,m in d.items():
             if rid in kinds and (kinds[rid] in OPEN or (m.get("unit")=="running ft")!=(kinds[rid]=="Railing")): raise HTTPException(422,"That material does not suit this section.")
+    for q in p.get("planes") or []:
+        import cv2,numpy as np
+        if len(cv2.convexHull(np.float32(q["points"])))<4: raise HTTPException(422,"The four corners must form a four-sided shape.")
 from contextvars import ContextVar
 current=ContextVar("user",default=None)

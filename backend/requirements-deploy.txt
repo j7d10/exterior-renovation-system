@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+sqlalchemy
+pillow
+numpy
+reportlab
+opencv-python-headless
+httpx
+pypdf

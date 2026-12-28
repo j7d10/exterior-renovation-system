@@ -23,6 +23,9 @@ async def upload(name:str=Form("My house"),file:UploadFile=File(...)):
     im.thumbnail((1600,1600)); im.save(UP/f"{pid}.jpg",quality=88)
     g=np.asarray(im.convert("L"),float)
     lap=4*g[1:-1,1:-1]-g[:-2,1:-1]-g[2:,1:-1]-g[1:-1,:-2]-g[1:-1,2:]
+    if g.std()<10 or g.mean()<25 or g.mean()>240 or lap.var()<8:
+        for f in UP.glob(pid+"*"): f.unlink()
+        raise HTTPException(400,"This photo cannot be used: it is blank, too dark, too bright or too blurred. Upload a clear daytime photo of the house.")
     warn=[t for bad,t in((g.mean()<50,"Image appears too dark."),(g.mean()>215,"Image appears overexposed."),(lap.var()<40,"Image may be blurred.")) if bad]
     return save(dict(id=pid,name=name.strip() or "My house",created=dt.date.today().isoformat(),width=im.width,height=im.height,
         image=f"/files/uploads/{pid}.jpg",redesigned=None,status="draft",warnings=warn,regions=[],designs={"Design 1":{}},active="Design 1",reference=None))
@@ -32,7 +35,7 @@ def create(b:Blank):
     return save(dict(id=uuid.uuid4().hex[:8],name=b.name,created=dt.date.today().isoformat(),image=None,redesigned=None,status="empty",regions=[],designs={"Design 1":{}},active="Design 1",reference=None,warnings=[]))
 @router.get("/api/projects")
 def projects():
-    rows=store.rows()
+    rows=[x for x in store.rows() if not x.get("parent")]
     return [{k:p[k] for k in("id","name","created","image","status")} for p in rows]
 @router.get("/api/projects/{pid}")
 def get(pid:str): return load(pid)
@@ -40,12 +43,14 @@ def get(pid:str): return load(pid)
 @router.put("/api/projects/{pid}")
 def update(pid:str,u:Update):
     p=load(pid); body=u.model_dump(exclude_unset=True)
-    for k in("name","regions","designs","active","reference","door_ft"):
-        if k in body and (k=="reference" or body[k] is not None): p[k]=body[k]
+    for k in("name","regions","designs","active","reference","door_ft","plane","planes"):
+        if k in body and (k in("reference","plane") or body[k] is not None): p[k]=body[k]
     check(p); return save(p)
 @router.delete("/api/projects/{pid}")
 def delete(pid:str):
-    load(pid); store.remove(pid)
-    for d in(UP,GEN,REP):
-        for f in d.glob(pid+"*"): f.unlink()
+    load(pid)
+    for i in [pid]+[x["id"] for x in store.rows() if x.get("parent")==pid]:
+        store.remove(i)
+        for d in(UP,GEN,REP):
+            for f in d.glob(i+"*"): f.unlink()
     return {"ok":True}
